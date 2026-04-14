@@ -10,7 +10,22 @@ return {
       "hrsh7th/cmp-path",
       "saadparwaiz1/cmp_luasnip",
       "L3MON4D3/LuaSnip",
-      "zbirenbaum/copilot-cmp",
+      {
+        "zbirenbaum/copilot-cmp",
+        build = function()
+          -- Fix deprecated client.is_stopped() -> client:is_stopped() (upstream hasn't patched yet)
+          local path = vim.fn.stdpath("data") .. "/lazy/copilot-cmp/lua/copilot_cmp/source.lua"
+          local f = io.open(path, "r")
+          if not f then return end
+          local content = f:read("*a")
+          f:close()
+          local patched = content:gsub("self%.client%.is_stopped%(", "self.client:is_stopped(")
+          if patched ~= content then
+            f = io.open(path, "w")
+            if f then f:write(patched); f:close() end
+          end
+        end,
+      },
     },
     config = function()
       local cmp = require("cmp")

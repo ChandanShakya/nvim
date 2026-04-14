@@ -15,7 +15,6 @@ return {
       { "<leader>lv", function() require("laravel").commands.run("view:finder") end, desc = "Laravel: Views" },
       { "<leader>ld", function() require("laravel").run("artisan docs") end, desc = "Laravel: Documentation" },
     },
-    ft = { "php", "blade" },
     opts = {
       features = {
         pickers = {
