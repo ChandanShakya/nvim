@@ -38,8 +38,8 @@ vim.cmd.colorscheme("tokyonight")
 
 -- Highlight yanked text briefly (visual feedback)
 vim.api.nvim_create_autocmd("TextYankPost", {
-  desc = "Highlight on yank",
-  callback = function()
-    vim.highlight.on_yank({ higroup = "IncSearch", timeout = 200 })
-  end,
+	desc = "Highlight on yank",
+	callback = function()
+		vim.hl.on_yank({ higroup = "IncSearch", timeout = 200 })
+	end,
 })
