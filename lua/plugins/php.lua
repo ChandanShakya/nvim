@@ -10,15 +10,15 @@ return {
     },
     cmd = { "Laravel" },
     keys = {
-      { "<leader>la", function() require("laravel").pickers.artisan() end, desc = "Laravel: Artisan" },
-      { "<leader>lr", function() require("laravel").pickers.routes() end, desc = "Laravel: Routes" },
-      { "<leader>lv", function() require("laravel").commands.run("view:finder") end, desc = "Laravel: Views" },
-      { "<leader>ld", function() require("laravel").run("artisan docs") end, desc = "Laravel: Documentation" },
+      { "<leader>la", function() Laravel.pickers.artisan() end, desc = "Laravel: Artisan" },
+      { "<leader>lr", function() Laravel.pickers.routes() end, desc = "Laravel: Routes" },
+      { "<leader>lv", function() Laravel.commands.run("view:finder") end, desc = "Laravel: Views" },
+      { "<leader>ld", function() Laravel.run("artisan docs") end, desc = "Laravel: Documentation" },
     },
     opts = {
       features = {
         pickers = {
-          providers = "telescope",
+          provider = "telescope",
         },
       },
     },

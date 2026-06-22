@@ -25,7 +25,7 @@ return {
 			yaml = { "prettier" },
 			markdown = { "prettier" },
 		},
-		format_on_save = { timeout_ms = 3000 },
+		format_on_save = { timeout_ms = 3000, lsp_fallback = true },
 	},
 	init = function()
 		vim.o.formatexpr = "v:lua.require('conform').formatexpr()"

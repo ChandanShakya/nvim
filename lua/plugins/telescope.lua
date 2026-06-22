@@ -29,14 +29,12 @@ return {
     pcall(telescope.load_extension, "fzf")
   end,
   init = function()
-    -- Open Telescope on empty vim start
     vim.api.nvim_create_autocmd("VimEnter", {
+      desc = "Open Telescope on empty start",
       nested = true,
       callback = function()
         if vim.fn.argc() == 0 then
-          vim.defer_fn(function()
-            pcall(require("telescope.builtin").find_files)
-          end, 100)
+          require("telescope.builtin").find_files()
         end
       end,
     })

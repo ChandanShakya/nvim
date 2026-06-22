@@ -12,7 +12,7 @@ return {
         changedelete = { text = "~" },
       },
       on_attach = function(bufnr)
-        local gs = package.loaded.gitsigns
+        local gs = require("gitsigns")
         local map = function(mode, l, r, desc)
           vim.keymap.set(mode, l, r, { buffer = bufnr, desc = "Git: " .. desc })
         end

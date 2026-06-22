@@ -65,18 +65,11 @@ return {
           map("<leader>ca", vim.lsp.buf.code_action, "Code Action", "v")
 
           -- Diagnostics
-          map("[d", vim.diagnostic.goto_prev, "Previous Diagnostic")
-          map("]d", vim.diagnostic.goto_next, "Next Diagnostic")
+          map("[d", function() vim.diagnostic.jump({ count = -1, float = true }) end, "Previous Diagnostic")
+          map("]d", function() vim.diagnostic.jump({ count = 1, float = true }) end, "Next Diagnostic")
           map("<leader>e", vim.diagnostic.open_float, "Show Diagnostic")
         end,
       })
     end,
-  },
-
-  -- Function signature hints
-  {
-    "ray-x/lsp_signature.nvim",
-    event = "InsertEnter",
-    config = function() require("lsp_signature").setup({}) end,
   },
 }
