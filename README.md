@@ -5,14 +5,16 @@ A fast, modern Neovim configuration built for Laravel/PHP development. Uses Neov
 ## Features
 
 - **Intelephense LSP** with full Laravel/Illuminate stub support
-- **Telescope** fuzzy finder (files, grep, buffers, symbols, diagnostics)
+- **Telescope** fuzzy finder with fzf-native (files, grep, buffers, symbols, diagnostics)
 - **Treesitter** syntax highlighting for PHP, Blade, Lua, JS/TS, HTML, CSS, and more
 - **nvim-cmp** completion with LSP, Copilot, snippets, path, and buffer sources
 - **GitHub Copilot** integration via copilot-cmp
 - **Gitsigns** for inline git diff markers, hunk staging, and blame
 - **conform.nvim** formatting with Pint (PHP), Prettier, Stylua, blade-formatter
 - **laravel.nvim** for Artisan commands, route browser, and view finder
+- **ToggleTerm** for integrated terminal (floating, horizontal, vertical)
 - **which-key** to discover keybindings as you type
+- **Native commenting** (built-in `gc`/`gcc` — no plugin needed)
 - **Tokyo Night** color scheme
 
 ## Requirements
@@ -70,7 +72,6 @@ nvim/
       keymaps.lua            -- General keybindings (windows, buffers, scrolling)
     plugins/
       autopairs.lua          -- Auto-close brackets and quotes
-      comment.lua            -- Toggle comments (gcc / gc)
       completion.lua         -- nvim-cmp + Copilot
       conform.lua            -- Code formatting (Pint, Prettier, Stylua)
       gitsigns.lua           -- Git diff markers + hunk operations
@@ -81,6 +82,7 @@ nvim/
       php.lua                -- laravel.nvim (Artisan, routes, views)
       telescope.lua          -- Fuzzy finder
       todo-comments.lua      -- Highlight TODO/FIXME/NOTE
+      toggleterm.lua         -- Terminal toggle (floating, horizontal, vertical)
       tokyonight.lua         -- Color scheme
       treesitter.lua         -- Syntax highlighting + parser management
       which-key.lua          -- Keybinding popup helper
@@ -190,9 +192,27 @@ Leader key is **Space**.
 | `J` (normal) | Join lines (cursor stays in place) |
 | `Ctrl-d` / `Ctrl-u` | Scroll half page (centered) |
 | `n` / `N` | Search next/prev (centered) |
+
+### Formatting
+
+| Key | Action |
+|-----|--------|
+| `Space a` | Format file (runs on save automatically) |
 | `gcc` | Toggle comment (line) |
 | `gc` (visual) | Toggle comment (selection) |
-| `Space f` | Format file |
+
+### Terminal
+
+| Key | Action |
+|-----|--------|
+| `Ctrl-\` | Toggle floating terminal |
+| `Space tf` | Open floating terminal |
+| `Space th` | Open horizontal terminal (12 rows) |
+| `Space tv` | Open vertical terminal (60 cols) |
+| `Space ts` | Send current line to terminal |
+| `Space ta` | Send all lines to terminal |
+
+Inside terminal mode: `Esc` or `jk` to exit, `Ctrl-h/j/k/l` to navigate windows.
 
 ### Completion (Insert Mode)
 
@@ -208,22 +228,23 @@ Leader key is **Space**.
 |--------|---------|
 | [lazy.nvim](https://github.com/folke/lazy.nvim) | Plugin manager |
 | [telescope.nvim](https://github.com/nvim-telescope/telescope.nvim) | Fuzzy finder |
+| [telescope-fzf-native](https://github.com/nvim-telescope/telescope-fzf-native.nvim) | FZF sorter for Telescope |
 | [nvim-tree](https://github.com/nvim-tree/nvim-tree.lua) | File explorer |
 | [nvim-treesitter](https://github.com/nvim-treesitter/nvim-treesitter) | Syntax highlighting |
 | [nvim-lspconfig](https://github.com/neovim/nvim-lspconfig) | LSP configuration |
 | [nvim-cmp](https://github.com/hrsh7th/nvim-cmp) | Completion engine |
 | [copilot.lua](https://github.com/zbirenbaum/copilot.lua) | GitHub Copilot |
+| [copilot-cmp](https://github.com/fstp/copilot-cmp) | Copilot as completion source |
 | [gitsigns.nvim](https://github.com/lewis6991/gitsigns.nvim) | Git integration |
 | [conform.nvim](https://github.com/stevearc/conform.nvim) | Code formatting |
 | [laravel.nvim](https://github.com/adalessa/laravel.nvim) | Laravel tools |
 | [lualine.nvim](https://github.com/nvim-lualine/lualine.nvim) | Statusline |
 | [which-key.nvim](https://github.com/folke/which-key.nvim) | Keybinding hints |
-| [Comment.nvim](https://github.com/numToStr/Comment.nvim) | Comment toggling |
+| [toggleterm.nvim](https://github.com/akinsho/toggleterm.nvim) | Terminal management |
 | [nvim-autopairs](https://github.com/windwp/nvim-autopairs) | Auto-close brackets |
 | [indent-blankline](https://github.com/lukas-reineke/indent-blankline.nvim) | Indent guides |
 | [todo-comments](https://github.com/folke/todo-comments.nvim) | Highlight TODOs |
 | [tokyonight.nvim](https://github.com/folke/tokyonight.nvim) | Color scheme |
-| [lsp_signature](https://github.com/ray-x/lsp_signature.nvim) | Function signature hints |
 | [LuaSnip](https://github.com/L3MON4D3/LuaSnip) | Snippet engine |
 
 ## License
