@@ -3,8 +3,8 @@ return {
   "nvim-tree/nvim-tree.lua",
   cmd = { "NvimTreeToggle", "NvimTreeFocus" },
   keys = {
-    { "<leader>t", "<cmd>NvimTreeToggle<CR>", desc = "Toggle Tree" },
-    { "<leader>T", "<cmd>NvimTreeFocus<CR>", desc = "Focus Tree" },
+    { "<leader>e", "<cmd>NvimTreeToggle<CR>", desc = "Toggle Tree" },
+    { "<leader>E", "<cmd>NvimTreeFocus<CR>", desc = "Focus Tree" },
   },
   dependencies = "nvim-tree/nvim-web-devicons",
   opts = {
