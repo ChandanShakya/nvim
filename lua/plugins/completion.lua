@@ -13,8 +13,19 @@ return {
 			{
 				"fstp/copilot-cmp",
 				config = function()
-			require("copilot_cmp").setup()
-		end,
+					require("copilot_cmp").setup()
+				end,
+			},
+		},
+		config = function()
+			local cmp = require("cmp")
+			local luasnip = require("luasnip")
+
+			cmp.setup({
+				snippet = {
+					expand = function(args)
+						luasnip.lsp_expand(args.body)
+					end,
 				},
 				mapping = cmp.mapping.preset.insert({
 					["<Tab>"] = cmp.mapping(function(fallback)
