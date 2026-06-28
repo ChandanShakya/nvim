@@ -14,6 +14,10 @@ require("lazy").setup({
   spec = {
     { import = "plugins" },
   },
+  rocks = {
+    hererocks = false,
+    enabled = true,
+  },
   defaults = {
     lazy = true,
     version = false,
